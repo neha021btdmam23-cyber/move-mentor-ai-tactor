@@ -1,0 +1,28 @@
+import datetime
+
+class Activity:
+    def __init__(self, name, goal_count):
+        self.name = name
+        self.goal_count = goal_count
+        self.progress = 0
+        self.history = []
+
+    def log_activity(self, count=1):
+        self.progress += count
+        self.history.append((datetime.datetime.now(), count))
+        print(f"✅ Logged {count} for {self.name}. Total progress: {self.progress}/{self.goal_count}")
+
+    def status(self):
+        if self.progress >= self.goal_count:
+            return f"🏆 Goal achieved for {self.name}!"
+        else:
+            return f"📊 Progress: {self.progress}/{self.goal_count} ({self.goal_count - self.progress} left)"
+
+class MentorAI:
+    def __init__(self, user_name):
+        self.user_name = user_name
+        self.activities = {}
+
+    def add_activity(self, name, goal_count):
+        self.activities[name] = Activity(name, goal_count)
+        print(f"✨ Added activity '{name}' with goal
